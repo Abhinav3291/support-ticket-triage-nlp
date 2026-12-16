@@ -1,0 +1,724 @@
+{
+  "cleaning": {
+    "raw_rows": 27602,
+    "exact_dupes_removed": 39,
+    "cleaned_rows": 27563,
+    "unique_ticket_ids": 16009,
+    "resolved_tickets": 20643,
+    "unresolved_tickets": 6920,
+    "missing_category_imputed": 3,
+    "missing_subcategory_imputed": 3,
+    "missing_assignment_group_flagged": 6590,
+    "noisy_logs_cleaned": 3690,
+    "escalation_lines_stripped_for_ml": 2714,
+    "sla_threshold_hours": 8.0,
+    "date_range_start": "2021-01-01 04:46:00",
+    "date_range_end": "2024-06-20 09:45:00"
+  },
+  "eda": {
+    "overall_mttr": {
+      "resolved_count": 20643,
+      "mean_mttr_hours": 8.406,
+      "median_mttr_hours": 3.483,
+      "p90_mttr_hours": 13.93,
+      "p95_mttr_hours": 29.25,
+      "resolved_sla_breach_rate": 0.2016
+    },
+    "category_mttr": [
+      {
+        "category": "PRINTER",
+        "count": 200,
+        "mean": 20.516,
+        "median": 20.308,
+        "std": 10.241,
+        "sla_breach_rate": 0.88
+      },
+      {
+        "category": "PIV CARD",
+        "count": 654,
+        "mean": 18.052,
+        "median": 6.5,
+        "std": 17.429,
+        "sla_breach_rate": 0.486
+      },
+      {
+        "category": "EMAIL",
+        "count": 382,
+        "mean": 12.359,
+        "median": 11.708,
+        "std": 7.046,
+        "sla_breach_rate": 0.668
+      },
+      {
+        "category": "SECURITY",
+        "count": 329,
+        "mean": 10.732,
+        "median": 2.317,
+        "std": 37.401,
+        "sla_breach_rate": 0.17
+      },
+      {
+        "category": "ACCOUNT",
+        "count": 1138,
+        "mean": 9.71,
+        "median": 2.667,
+        "std": 43.485,
+        "sla_breach_rate": 0.201
+      },
+      {
+        "category": "SOFTWARE",
+        "count": 17816,
+        "mean": 7.726,
+        "median": 3.367,
+        "std": 30.542,
+        "sla_breach_rate": 0.174
+      },
+      {
+        "category": "NETWORK",
+        "count": 83,
+        "mean": 6.03,
+        "median": 2.517,
+        "std": 11.744,
+        "sla_breach_rate": 0.193
+      },
+      {
+        "category": "HARDWARE",
+        "count": 38,
+        "mean": 4.075,
+        "median": 1.9,
+        "std": 4.938,
+        "sla_breach_rate": 0.105
+      },
+      {
+        "category": "UNKNOWN",
+        "count": 3,
+        "mean": 3.272,
+        "median": 2.95,
+        "std": 0.558,
+        "sla_breach_rate": 0.0
+      }
+    ],
+    "ticket_type_mttr": [
+      {
+        "ticket_type": "Incident",
+        "count": 12161,
+        "mean": 6.9,
+        "median": 3.7,
+        "std": 23.476
+      },
+      {
+        "ticket_type": "Request",
+        "count": 8482,
+        "mean": 10.564,
+        "median": 3.067,
+        "std": 38.876
+      }
+    ],
+    "reassignment_mttr": [
+      {
+        "is_reassigned": false,
+        "count": 10504,
+        "mean": 6.177,
+        "median": 2.5,
+        "std": 26.578,
+        "routing_path": "Single-Hop (0 reassignments)"
+      },
+      {
+        "is_reassigned": true,
+        "count": 10139,
+        "mean": 10.715,
+        "median": 4.883,
+        "std": 34.493,
+        "routing_path": "Reassigned (1+ hops)"
+      }
+    ],
+    "unresolved_by_category": {
+      "SOFTWARE": 6588,
+      "PIV CARD": 332
+    },
+    "hypothesis_tests": {
+      "mann_whitney_reassigned_vs_single_hop": {
+        "comparison": "Reassigned (1+ hops) vs Single-Hop (0 hops)",
+        "group_a": "Reassigned (1+ hops)",
+        "group_b": "Single-Hop (0 hops)",
+        "n_a": 10139,
+        "n_b": 10504,
+        "mean_a_hours": 10.715,
+        "median_a_hours": 4.883,
+        "mean_b_hours": 6.177,
+        "median_b_hours": 2.5,
+        "u_statistic": 69295415.5,
+        "p_value": 1.5536155620062682e-307,
+        "rank_biserial_r": -0.3013,
+        "significant_alpha_0_05": true
+      },
+      "mann_whitney_incident_vs_request": {
+        "comparison": "Incident vs Request",
+        "group_a": "Incident",
+        "group_b": "Request",
+        "n_a": 12161,
+        "n_b": 8482,
+        "mean_a_hours": 6.9,
+        "median_a_hours": 3.7,
+        "mean_b_hours": 10.564,
+        "median_b_hours": 3.067,
+        "u_statistic": 52271457.5,
+        "p_value": 0.0981710957118648,
+        "rank_biserial_r": -0.0135,
+        "significant_alpha_0_05": false
+      },
+      "kruskal_wallis_high_friction_categories": {
+        "categories_tested": [
+          "ACCOUNT",
+          "EMAIL",
+          "HARDWARE",
+          "NETWORK",
+          "PRINTER",
+          "SECURITY",
+          "SOFTWARE"
+        ],
+        "h_statistic": 372.606,
+        "p_value": 2.1563188452376213e-77,
+        "significant_alpha_0_05": true
+      },
+      "pairwise_vs_software_bonferroni": [
+        {
+          "comparison": "ACCOUNT vs SOFTWARE",
+          "group_a": "ACCOUNT",
+          "group_b": "SOFTWARE",
+          "n_a": 517,
+          "n_b": 12482,
+          "mean_a_hours": 12.039,
+          "median_a_hours": 3.1,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 3158551.5,
+          "p_value": 0.41574783907921187,
+          "rank_biserial_r": 0.0211,
+          "significant_alpha_0_05": false,
+          "p_value_bonferroni": 1.0,
+          "significant_bonferroni_0_05": false
+        },
+        {
+          "comparison": "EMAIL vs SOFTWARE",
+          "group_a": "EMAIL",
+          "group_b": "SOFTWARE",
+          "n_a": 195,
+          "n_b": 12482,
+          "mean_a_hours": 12.402,
+          "median_a_hours": 12.067,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 1879321.5,
+          "p_value": 5.4957598856836756e-39,
+          "rank_biserial_r": -0.5442,
+          "significant_alpha_0_05": true,
+          "p_value_bonferroni": 3.2974559314102054e-38,
+          "significant_bonferroni_0_05": true
+        },
+        {
+          "comparison": "HARDWARE vs SOFTWARE",
+          "group_a": "HARDWARE",
+          "group_b": "SOFTWARE",
+          "n_a": 26,
+          "n_b": 12482,
+          "mean_a_hours": 4.633,
+          "median_a_hours": 1.9,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 130201.0,
+          "p_value": 0.08127864723415959,
+          "rank_biserial_r": 0.1976,
+          "significant_alpha_0_05": false,
+          "p_value_bonferroni": 0.48767188340495754,
+          "significant_bonferroni_0_05": false
+        },
+        {
+          "comparison": "NETWORK vs SOFTWARE",
+          "group_a": "NETWORK",
+          "group_b": "SOFTWARE",
+          "n_a": 71,
+          "n_b": 12482,
+          "mean_a_hours": 6.373,
+          "median_a_hours": 2.517,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 382791.5,
+          "p_value": 0.04759192248183622,
+          "rank_biserial_r": 0.1361,
+          "significant_alpha_0_05": true,
+          "p_value_bonferroni": 0.2855515348910173,
+          "significant_bonferroni_0_05": false
+        },
+        {
+          "comparison": "PRINTER vs SOFTWARE",
+          "group_a": "PRINTER",
+          "group_b": "SOFTWARE",
+          "n_a": 124,
+          "n_b": 12482,
+          "mean_a_hours": 19.198,
+          "median_a_hours": 17.6,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 1344208.0,
+          "p_value": 2.0512800293295775e-45,
+          "rank_biserial_r": -0.737,
+          "significant_alpha_0_05": true,
+          "p_value_bonferroni": 1.2307680175977464e-44,
+          "significant_bonferroni_0_05": true
+        },
+        {
+          "comparison": "SECURITY vs SOFTWARE",
+          "group_a": "SECURITY",
+          "group_b": "SOFTWARE",
+          "n_a": 163,
+          "n_b": 12482,
+          "mean_a_hours": 17.04,
+          "median_a_hours": 2.533,
+          "mean_b_hours": 8.22,
+          "median_b_hours": 3.95,
+          "u_statistic": 923304.0,
+          "p_value": 0.04239865402678796,
+          "rank_biserial_r": 0.0924,
+          "significant_alpha_0_05": true,
+          "p_value_bonferroni": 0.25439192416072776,
+          "significant_bonferroni_0_05": false
+        }
+      ]
+    }
+  },
+  "classification": {
+    "category_classification": {
+      "n_samples": 27560,
+      "n_train": 22048,
+      "n_test": 5512,
+      "labels": [
+        "ACCOUNT",
+        "EMAIL",
+        "HARDWARE",
+        "NETWORK",
+        "PIV CARD",
+        "PRINTER",
+        "SECURITY",
+        "SOFTWARE"
+      ],
+      "best_model": "LinearSVC",
+      "models": [
+        {
+          "model": "LogisticRegression",
+          "accuracy": 0.9354,
+          "macro_f1": 0.8232,
+          "weighted_f1": 0.9459,
+          "macro_precision": 0.8029,
+          "macro_recall": 0.8769
+        },
+        {
+          "model": "RandomForest",
+          "accuracy": 0.9592,
+          "macro_f1": 0.6517,
+          "weighted_f1": 0.9566,
+          "macro_precision": 0.7226,
+          "macro_recall": 0.6299
+        },
+        {
+          "model": "LinearSVC",
+          "accuracy": 0.9663,
+          "macro_f1": 0.8339,
+          "weighted_f1": 0.967,
+          "macro_precision": 0.8758,
+          "macro_recall": 0.8111
+        }
+      ],
+      "best_per_class_report": {
+        "ACCOUNT": {
+          "precision": 0.6163,
+          "recall": 0.6974,
+          "f1-score": 0.6543,
+          "support": 228.0
+        },
+        "EMAIL": {
+          "precision": 0.987,
+          "recall": 1.0,
+          "f1-score": 0.9935,
+          "support": 76.0
+        },
+        "HARDWARE": {
+          "precision": 1.0,
+          "recall": 0.5714,
+          "f1-score": 0.7273,
+          "support": 7.0
+        },
+        "NETWORK": {
+          "precision": 0.9231,
+          "recall": 0.7059,
+          "f1-score": 0.8,
+          "support": 17.0
+        },
+        "PIV CARD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 197.0
+        },
+        "PRINTER": {
+          "precision": 0.9524,
+          "recall": 1.0,
+          "f1-score": 0.9756,
+          "support": 40.0
+        },
+        "SECURITY": {
+          "precision": 0.5385,
+          "recall": 0.5303,
+          "f1-score": 0.5344,
+          "support": 66.0
+        },
+        "SOFTWARE": {
+          "precision": 0.9891,
+          "recall": 0.984,
+          "f1-score": 0.9865,
+          "support": 4881.0
+        }
+      }
+    },
+    "queue_routing": {
+      "n_samples": 15466,
+      "n_train": 12372,
+      "n_test": 3094,
+      "labels": [
+        "APPLICATION SUPPORT",
+        "ASSET MANAGEMENT",
+        "DESKTOP SUPPORT",
+        "IT PROCUREMENT",
+        "PERFORMANCE MONITORING",
+        "SOFTWARE DEVELOPMENT",
+        "TIER 2 TEAM",
+        "USER ACCESS MANAGEMENT"
+      ],
+      "best_model": "LinearSVC",
+      "models": [
+        {
+          "model": "LogisticRegression",
+          "accuracy": 0.9066,
+          "macro_f1": 0.8462,
+          "weighted_f1": 0.9068,
+          "macro_precision": 0.8413,
+          "macro_recall": 0.8538
+        },
+        {
+          "model": "RandomForest",
+          "accuracy": 0.8694,
+          "macro_f1": 0.7616,
+          "weighted_f1": 0.8642,
+          "macro_precision": 0.7747,
+          "macro_recall": 0.7597
+        },
+        {
+          "model": "LinearSVC",
+          "accuracy": 0.9192,
+          "macro_f1": 0.859,
+          "weighted_f1": 0.9181,
+          "macro_precision": 0.8624,
+          "macro_recall": 0.8586
+        }
+      ],
+      "best_per_class_report": {
+        "APPLICATION SUPPORT": {
+          "precision": 0.8818,
+          "recall": 0.8406,
+          "f1-score": 0.8607,
+          "support": 577.0
+        },
+        "ASSET MANAGEMENT": {
+          "precision": 0.7951,
+          "recall": 0.8811,
+          "f1-score": 0.8359,
+          "support": 185.0
+        },
+        "DESKTOP SUPPORT": {
+          "precision": 0.8669,
+          "recall": 0.9544,
+          "f1-score": 0.9085,
+          "support": 307.0
+        },
+        "IT PROCUREMENT": {
+          "precision": 0.7755,
+          "recall": 0.6441,
+          "f1-score": 0.7037,
+          "support": 118.0
+        },
+        "PERFORMANCE MONITORING": {
+          "precision": 0.9689,
+          "recall": 0.9971,
+          "f1-score": 0.9828,
+          "support": 344.0
+        },
+        "SOFTWARE DEVELOPMENT": {
+          "precision": 0.6852,
+          "recall": 0.6453,
+          "f1-score": 0.6647,
+          "support": 172.0
+        },
+        "TIER 2 TEAM": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1199.0
+        },
+        "USER ACCESS MANAGEMENT": {
+          "precision": 0.9255,
+          "recall": 0.9062,
+          "f1-score": 0.9158,
+          "support": 192.0
+        }
+      }
+    }
+  },
+  "semantic_clustering": {
+    "n_tickets_clustered": 8985,
+    "embedding_dim": 384,
+    "device": "cpu",
+    "best_k": 12,
+    "best_silhouette": 0.1277,
+    "silhouette_curve": [
+      {
+        "k": 5,
+        "silhouette_score": 0.1129
+      },
+      {
+        "k": 6,
+        "silhouette_score": 0.1154
+      },
+      {
+        "k": 7,
+        "silhouette_score": 0.1183
+      },
+      {
+        "k": 8,
+        "silhouette_score": 0.1196
+      },
+      {
+        "k": 9,
+        "silhouette_score": 0.1237
+      },
+      {
+        "k": 10,
+        "silhouette_score": 0.1173
+      },
+      {
+        "k": 11,
+        "silhouette_score": 0.126
+      },
+      {
+        "k": 12,
+        "silhouette_score": 0.1277
+      }
+    ],
+    "cluster_profiles": [
+      {
+        "cluster_id": 1,
+        "size": 1329,
+        "share_pct": 14.79,
+        "unresolved_pct": 82.7,
+        "mean_resolved_mttr_hours": 48.82,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "performance",
+          "slow",
+          "issues",
+          "performance issues",
+          "data",
+          "customer"
+        ],
+        "representative_ticket": "Performance lag with large datasets on customer dashboard"
+      },
+      {
+        "cluster_id": 0,
+        "size": 993,
+        "share_pct": 11.05,
+        "unresolved_pct": 94.8,
+        "mean_resolved_mttr_hours": 31.53,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "sync",
+          "issue",
+          "customer",
+          "syncing",
+          "user",
+          "issues"
+        ],
+        "representative_ticket": "File synchronization issues across devices"
+      },
+      {
+        "cluster_id": 5,
+        "size": 888,
+        "share_pct": 9.88,
+        "unresolved_pct": 99.1,
+        "mean_resolved_mttr_hours": 23.56,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "issue",
+          "build",
+          "deployment",
+          "issues",
+          "customer",
+          "workflow"
+        ],
+        "representative_ticket": "Persistent pipeline execution errors post-integration"
+      },
+      {
+        "cluster_id": 6,
+        "size": 810,
+        "share_pct": 9.02,
+        "unresolved_pct": 97.3,
+        "mean_resolved_mttr_hours": 112.68,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "issue",
+          "security",
+          "update",
+          "customer",
+          "policy",
+          "false"
+        ],
+        "representative_ticket": "Complex security update failure case"
+      },
+      {
+        "cluster_id": 8,
+        "size": 745,
+        "share_pct": 8.29,
+        "unresolved_pct": 93.0,
+        "mean_resolved_mttr_hours": 61.1,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "data",
+          "reports",
+          "customer",
+          "issue",
+          "report",
+          "dashboard"
+        ],
+        "representative_ticket": "Customer issue: Mismatched report and dashboard data"
+      },
+      {
+        "cluster_id": 10,
+        "size": 730,
+        "share_pct": 8.12,
+        "unresolved_pct": 96.6,
+        "mean_resolved_mttr_hours": 23.87,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "connectivity",
+          "network",
+          "connection",
+          "issues",
+          "issue",
+          "customer"
+        ],
+        "representative_ticket": "Intermittent endpoint connectivity"
+      },
+      {
+        "cluster_id": 7,
+        "size": 680,
+        "share_pct": 7.57,
+        "unresolved_pct": 86.0,
+        "mean_resolved_mttr_hours": 52.83,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "login",
+          "authentication",
+          "credentials",
+          "unable",
+          "access",
+          "error"
+        ],
+        "representative_ticket": "Multiple failed login attempts via third-party provider"
+      },
+      {
+        "cluster_id": 3,
+        "size": 676,
+        "share_pct": 7.52,
+        "unresolved_pct": 49.1,
+        "mean_resolved_mttr_hours": 40.5,
+        "dominant_category": "PIV CARD",
+        "top_keywords": [
+          "card",
+          "piv",
+          "piv card",
+          "request",
+          "new piv",
+          "new"
+        ],
+        "representative_ticket": "Request for new PIV card issuance."
+      },
+      {
+        "cluster_id": 4,
+        "size": 595,
+        "share_pct": 6.62,
+        "unresolved_pct": 60.7,
+        "mean_resolved_mttr_hours": 58.96,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "crashes",
+          "saving",
+          "files",
+          "crashes saving",
+          "saving files",
+          "save"
+        ],
+        "representative_ticket": "HR360 crashes when saving files"
+      },
+      {
+        "cluster_id": 2,
+        "size": 569,
+        "share_pct": 6.33,
+        "unresolved_pct": 1.8,
+        "mean_resolved_mttr_hours": 51.0,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "request",
+          "licenses",
+          "additional",
+          "request additional",
+          "creation request",
+          "creation"
+        ],
+        "representative_ticket": "Request for new AgileCraft licenses for the accounting department."
+      },
+      {
+        "cluster_id": 11,
+        "size": 512,
+        "share_pct": 5.7,
+        "unresolved_pct": 99.6,
+        "mean_resolved_mttr_hours": 56.53,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "access",
+          "permissions",
+          "user",
+          "permission",
+          "role",
+          "unable"
+        ],
+        "representative_ticket": "Access control issues affecting user roles."
+      },
+      {
+        "cluster_id": 9,
+        "size": 458,
+        "share_pct": 5.1,
+        "unresolved_pct": 3.5,
+        "mean_resolved_mttr_hours": 49.08,
+        "dominant_category": "SOFTWARE",
+        "top_keywords": [
+          "installation",
+          "request",
+          "request installation",
+          "version",
+          "team",
+          "software"
+        ],
+        "representative_ticket": "Request for HR360 version 4.1 installation for project management team"
+      }
+    ]
+  },
+  "runtime_seconds": 273.73
+}

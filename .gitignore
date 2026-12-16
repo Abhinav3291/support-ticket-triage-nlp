@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large raw/intermediate data (auto-fetched via HuggingFace Hub)
+data/raw/*.csv
+data/processed/*.parquet
+
+# OS
+.DS_Store
+Thumbs.db
